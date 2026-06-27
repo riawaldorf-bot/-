@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出國前保險清單 ✈ fueda_glorytainan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+  :root {
+    --dark: #4A5168;
+    --light: #F5EFE8;
+    --pri: #79839B;
+    --sec: #DAC0A7;
+    --txt: #2c3345;
+    --white: #ffffff;
+    --card-dark: rgba(255,255,255,0.08);
+    --card-light: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(160deg, #3d4259 0%, var(--dark) 60%, #5c6478 100%);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(218,192,167,0.12);
+    top: -150px; right: -100px;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    border: 1px solid rgba(218,192,167,0.08);
+    bottom: -80px; left: -60px;
+  }
+  .header-top-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--sec), rgba(218,192,167,0.2));
+    position: absolute; top: 0; left: 0; right: 0;
+  }
+  .header-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(218,192,167,0.12);
+    border: 1px solid rgba(218,192,167,0.28);
+    border-radius: 50px; padding: 8px 20px;
+    font-size: 13px; color: var(--sec);
+    letter-spacing: 0.12em; margin-bottom: 20px;
+  }
+  .header-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sec); }
+  .header h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(28px, 7vw, 40px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 12px;
+    position: relative; z-index: 1;
+  }
+  .header h1 .em { color: var(--sec); }
+  .header p {
+    font-size: 15px; color: rgba(218,192,167,0.68);
+    letter-spacing: 0.08em; margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+  .header-handle {
+    font-size: 14px; color: rgba(218,192,167,0.45);
+    letter-spacing: 0.15em;
+    position: relative; z-index: 1;
+  }
+
+  /* ── Progress bar ── */
+  .progress-wrap {
+    background: rgba(218,192,167,0.10);
+    margin: 0 24px;
+    border-radius: 0 0 12px 12px;
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .progress-bar-bg {
+    flex: 1; height: 6px;
+    background: rgba(218,192,167,0.15);
+    border-radius: 3px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; width: 0%;
+    background: var(--sec);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+  .progress-txt {
+    font-size: 13px; color: var(--sec);
+    font-weight: 700; white-space: nowrap;
+    min-width: 48px; text-align: right;
+  }
+
+  /* ── Main content ── */
+  .main { padding: 24px 20px; max-width: 600px; margin: 0 auto; }
+
+  /* ── Section ── */
+  .section { margin-bottom: 28px; }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 700;
+    color: var(--sec); letter-spacing: 0.18em;
+    text-transform: uppercase; margin-bottom: 12px;
+    padding-left: 4px;
+  }
+  .section-title::before {
+    content: '';
+    width: 3px; height: 16px;
+    background: var(--sec); border-radius: 2px;
+  }
+
+  /* ── Check item ── */
+  .check-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: var(--card-dark);
+    border: 1px solid rgba(218,192,167,0.12);
+    border-radius: 12px; padding: 16px 18px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .check-item:active { transform: scale(0.98); }
+  .check-item.checked {
+    background: rgba(218,192,167,0.12);
+    border-color: rgba(218,192,167,0.30);
+  }
+
+  .checkbox {
+    width: 26px; height: 26px; border-radius: 6px;
+    border: 2px solid rgba(218,192,167,0.40);
+    background: transparent;
+    flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s ease;
+  }
+  .check-item.checked .checkbox {
+    background: var(--sec);
+    border-color: var(--sec);
+  }
+  .checkbox svg { display: none; }
+  .check-item.checked .checkbox svg { display: block; }
+
+  .check-body { flex: 1; }
+  .check-main {
+    font-size: 16px; font-weight: 700;
+    color: var(--white); letter-spacing: 0.04em;
+    margin-bottom: 3px;
+    transition: color 0.25s;
+  }
+  .check-item.checked .check-main {
+    color: var(--sec);
+    text-decoration: line-through;
+    text-decoration-color: rgba(218,192,167,0.4);
+  }
+  .check-desc {
+    font-size: 13px; color: rgba(218,192,167,0.60);
+    line-height: 1.55; letter-spacing: 0.03em;
+  }
+
+  /* ── Insurance special section ── */
+  .insurance-section {
+    background: rgba(218,192,167,0.08);
+    border: 1.5px solid rgba(218,192,167,0.22);
+    border-radius: 16px; padding: 20px;
+    margin-bottom: 28px;
+  }
+  .insurance-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 700;
+    color: var(--sec); letter-spacing: 0.18em;
+    margin-bottom: 14px;
+  }
+  .insurance-title .icon { font-size: 18px; }
+  .ins-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px; margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ins-item:last-child { margin-bottom: 0; }
+  .ins-item.checked {
+    background: rgba(218,192,167,0.12);
+    border-color: rgba(218,192,167,0.28);
+  }
+  .ins-item .checkbox { width: 24px; height: 24px; border-radius: 5px; margin-top: 1px; }
+  .ins-item .check-main { font-size: 15px; }
+  .ins-item .check-desc { font-size: 13px; }
+
+  /* ── Reset button ── */
+  .reset-btn {
+    display: block; width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 1.5px solid rgba(218,192,167,0.28);
+    border-radius: 12px;
+    color: rgba(218,192,167,0.65);
+    font-size: 14px; font-family: 'Noto Sans TC', sans-serif;
+    letter-spacing: 0.12em; cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { border-color: rgba(218,192,167,0.5); color: var(--sec); }
+
+  /* ── CTA box ── */
+  .cta-box {
+    background: rgba(218,192,167,0.12);
+    border: 1.5px solid rgba(218,192,167,0.32);
+    border-radius: 16px; padding: 24px 20px;
+    text-align: center; margin-bottom: 20px;
+  }
+  .cta-main {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--sec); margin-bottom: 8px;
+    letter-spacing: 0.08em;
+  }
+  .cta-sub {
+    font-size: 13px; color: rgba(218,192,167,0.65);
+    line-height: 1.6; letter-spacing: 0.05em;
+  }
+  .cta-ig {
+    display: inline-block;
+    margin-top: 14px;
+    background: var(--sec);
+    color: var(--dark);
+    font-size: 14px; font-weight: 700;
+    padding: 10px 28px; border-radius: 50px;
+    letter-spacing: 0.10em; text-decoration: none;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    font-size: 12px; color: rgba(218,192,167,0.30);
+    letter-spacing: 0.20em; padding-top: 8px;
+  }
+
+  /* ── Complete message ── */
+  .complete-msg {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    background: rgba(218,192,167,0.14);
+    border: 1.5px solid rgba(218,192,167,0.35);
+    border-radius: 16px;
+    margin-bottom: 20px;
+  }
+  .complete-msg.show { display: block; }
+  .complete-msg .icon { font-size: 40px; margin-bottom: 10px; }
+  .complete-msg p {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--sec); letter-spacing: 0.06em;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top-bar"></div>
+  <div class="header-tag"><div class="dot"></div>✈ 出國前必看</div>
+  <h1>出國前<span class="em">保險清單</span></h1>
+  <p>出發前對照確認，安心出遊不踩雷</p>
+  <div class="header-handle">@fueda_glorytainan · 富易達榮耀體系</div>
+</div>
+
+<!-- Progress -->
+<div class="progress-wrap">
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <div class="progress-txt" id="progressTxt">0 / 0</div>
+</div>
+
+<div class="main">
+
+  <!-- 需準備 -->
+  <div class="section">
+    <div class="section-title">需準備</div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">護照</div>
+        <div class="check-desc">確認效期還有 6 個月以上</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">當地簽證</div>
+        <div class="check-desc">確認目的地入境規定，部分國家需要提前申請</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">換幣／備用現金</div>
+        <div class="check-desc">建議換當地幣，並準備少量備用現金以防刷卡失敗</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">eSIM 或網路方案</div>
+        <div class="check-desc">出發前先設定好，抵達當地才能立即使用</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">旅遊常備藥</div>
+        <div class="check-desc">腸胃藥、感冒藥、止痛藥、個人處方藥</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">墨鏡</div>
+        <div class="check-desc">熱帶或高海拔地區尤其重要</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">插座轉接頭</div>
+        <div class="check-desc">歐美日插座規格各不同，出發前確認目的地規格</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">訂房確認信截圖</div>
+        <div class="check-desc">存到手機相簿，沒網路也能查看</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">重要文件雲端備份</div>
+        <div class="check-desc">護照、簽證、機票拍照上傳雲端，遺失時救命用</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">旅遊平安險＋不便險</div>
+        <div class="check-desc">出發前投保，抵達後才買通常不理賠</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 注意事項 -->
+  <div class="section">
+    <div class="section-title">注意事項</div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">行動電源規格確認</div>
+        <div class="check-desc">超過 100Wh 不可帶上機，建議放隨身行李而非托運</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">隨身液體不超過 100ml</div>
+        <div class="check-desc">每件不超過 100ml，全部裝入 1 公升透明夾鏈袋</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">行李重量確認</div>
+        <div class="check-desc">托運與隨身行李重量限制分開計算，避免超重罰款</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">目的地是否需要疫苗證明</div>
+        <div class="check-desc">部分國家入境需要黃熱病等疫苗接種記錄</div>
+      </div>
+    </div>
+
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">海外刷卡手續費確認</div>
+        <div class="check-desc">選用免手續費信用卡，可省下 1.5%～3% 費用</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 旅平險注意 -->
+  <div class="insurance-section">
+    <div class="insurance-title"><span class="icon">🛡</span>旅平險投保前確認</div>
+
+    <div class="ins-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">保障期間涵蓋完整行程</div>
+        <div class="check-desc">出發日到回台日都要在保障範圍內</div>
+      </div>
+    </div>
+
+    <div class="ins-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">有無含海外醫療險</div>
+        <div class="check-desc">不只身故，要含住院、急診、門診醫療費用</div>
+      </div>
+    </div>
+
+    <div class="ins-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">醫療保額夠不夠</div>
+        <div class="check-desc">日本、歐美醫療費高，建議醫療險 100 萬以上</div>
+      </div>
+    </div>
+
+    <div class="ins-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">有無旅遊不便險</div>
+        <div class="check-desc">班機延誤、行李遺失、行程取消都要確認有含</div>
+      </div>
+    </div>
+
+    <div class="ins-item" onclick="toggle(this)">
+      <div class="checkbox"><svg width="14" height="11" viewBox="0 0 14 11" fill="none"><polyline points="1.5,5.5 5.5,9.5 12.5,1.5" stroke="#4A5168" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="check-body">
+        <div class="check-main">理賠需保留所有收據</div>
+        <div class="check-desc">醫療費、住宿費、採購費等單據一律保存，申請理賠時需要</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete message -->
+  <div class="complete-msg" id="completeMsg">
+    <div class="icon">🎉</div>
+    <p>準備完成！祝你旅途順利 ✈</p>
+  </div>
+
+  <!-- Reset -->
+  <button class="reset-btn" onclick="resetAll()">↺ 重新開始</button>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <div class="cta-main">💬 留言「出國」</div>
+    <div class="cta-sub">在 Instagram 留言「出國」<br>立即傳送這份清單連結給你！<br><br>更多保險觀念｜保單免費健診</div>
+    <a class="cta-ig" href="https://www.instagram.com/fueda_glorytainan" target="_blank">➜ @fueda_glorytainan</a>
+  </div>
+
+  <div class="footer">@fueda_glorytainan · 富易達榮耀體系 · 台南</div>
+
+</div>
+
+<script>
+  function toggle(el) {
+    el.classList.toggle('checked');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.check-item, .ins-item');
+    const done = document.querySelectorAll('.check-item.checked, .ins-item.checked');
+    const total = all.length;
+    const count = done.length;
+    const pct = total > 0 ? Math.round(count / total * 100) : 0;
+
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressTxt').textContent = count + ' / ' + total;
+
+    const msg = document.getElementById('completeMsg');
+    if (count === total && total > 0) {
+      msg.classList.add('show');
+      msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      msg.classList.remove('show');
+    }
+  }
+
+  function resetAll() {
+    document.querySelectorAll('.check-item, .ins-item').forEach(el => el.classList.remove('checked'));
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Init
+  updateProgress();
+</script>
+</body>
+</html>
